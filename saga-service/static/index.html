@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harmony</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <strong>Harmony</strong>
+    <div id="account" hidden><span id="tenant-name"></span> <button id="logout" class="quiet">Log out</button></div>
+  </header>
+
+  <main>
+    <p id="error" role="alert" hidden></p>
+
+    <section id="secrets" class="card notice" hidden>
+      <h2>Copy these now. They are shown one time.</h2>
+      <pre id="secrets-text"></pre>
+      <button id="secrets-close">I saved them</button>
+    </section>
+
+    <section id="auth" class="card narrow" hidden>
+      <h1 id="auth-title">Log in</h1>
+      <form id="auth-form">
+        <label id="name-field" hidden>Company name <input name="name" maxlength="100"></label>
+        <label>Email <input name="email" type="email" required></label>
+        <label>Password <input name="password" type="password" minlength="8" required></label>
+        <button>Continue</button>
+      </form>
+      <button id="auth-switch" class="link">New here? Create an account</button>
+    </section>
+
+    <div id="dashboard" hidden>
+      <nav>
+        <button data-tab="sagas">Sagas</button>
+        <button data-tab="definitions">Definitions</button>
+        <button data-tab="webhooks">Webhooks</button>
+        <button data-tab="keys">API keys</button>
+      </nav>
+
+      <section data-panel="sagas">
+        <form id="saga-form" class="card row">
+          <label>Definition <select name="definition" required></select></label>
+          <label class="grow">Payload (JSON) <input name="payload" value='{"customer": "c-42"}'></label>
+          <button>Start saga</button>
+        </form>
+        <div class="card"><table id="saga-table"></table><button id="more" class="quiet" hidden>Load older</button></div>
+        <div id="saga-detail" class="card" hidden>
+          <div class="row"><h2 id="detail-title" class="grow"></h2><button id="retry" hidden>Retry compensation</button></div>
+          <p id="detail-reason"></p>
+          <h3>Steps</h3><table id="step-table"></table>
+          <h3>Timeline</h3><table id="timeline-table"></table>
+        </div>
+      </section>
+
+      <section data-panel="definitions" hidden>
+        <div class="card"><table id="definition-table"></table></div>
+        <form id="definition-form" class="card">
+          <label>New definition (JSON). Definitions never change, use a new version.
+            <textarea name="spec" rows="14" spellcheck="false" required></textarea></label>
+          <button>Register</button>
+        </form>
+      </section>
+
+      <section data-panel="webhooks" hidden>
+        <form id="webhook-form" class="card row">
+          <label class="grow">Webhook URL <input name="url" type="url" required></label>
+          <button>Add</button>
+        </form>
+        <div class="card"><table id="webhook-table"></table></div>
+        <div class="card"><h3>Recent deliveries</h3><table id="delivery-table"></table></div>
+      </section>
+
+      <section data-panel="keys" hidden>
+        <div class="card"><table id="key-table"></table><button id="new-key">Create API key</button></div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
